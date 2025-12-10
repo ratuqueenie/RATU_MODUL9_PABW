@@ -8,7 +8,6 @@ use Illuminate\Support\Facades\Storage;
 
 class PostController extends Controller
 {
-    //get all posts
     public function index()
     {
         $posts = Post::all();
@@ -22,13 +21,12 @@ class PostController extends Controller
         return response()->json($posts);
     }
 
-    //create a new post
     public function store(Request $request) {
         $request->validate([
             'title' => 'required|string|max:255', 
             'author' => 'required|string|max:255',
             'article' => 'required',
-            'image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048', //maksimal 2mb
+            'image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
         $data = $request->only(['title', 'author', 'article']);
@@ -49,7 +47,6 @@ class PostController extends Controller
         return response()->json($post, 201);
     }
 
-    //get a single post by ID
     public function show($id) {
 
         $post = Post::find($id);
@@ -65,7 +62,6 @@ class PostController extends Controller
         return response()->json($post);
     }
 
-    //update a post by id
     public function update(Request $request, $id) {
         $post = Post::find($id);
 
@@ -102,7 +98,6 @@ class PostController extends Controller
         return response()->json($post);
     }
 
-    //delete a post by id
     public function destroy($id) {
 
         $post = Post::find($id);

@@ -44,7 +44,7 @@ class AuthController extends Controller
 
         if (!$user || !Hash::check($request->password, $user->password)) {
             throw ValidationException::withMessages([
-                'email' => ['The provided credentials do not match our records are incorrect.'],
+                'email' => ['The provided credentials do not match our records.'],
             ]);
         }
 
@@ -70,10 +70,9 @@ class AuthController extends Controller
     }
 
     public function me(Request $request)
-{
-    return response()->json([
-        'user' => $request->user()
-    ]);
-}
-
+    {
+        return response()->json([
+            'user' => $request->user()
+        ]);
+    }
 }
